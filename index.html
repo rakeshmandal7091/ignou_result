@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IGNOU Result</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f1f1;
+            margin: 0;
+        }
+
+        .header {
+            background: #1f5a92;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .sub-header {
+            text-align: center;
+            color: white;
+            background: #1f5a92;
+            padding-bottom: 10px;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3b78a1;
+            color: white;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .footer {
+            background: #1f5a92;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    INDIRA GANDHI NATIONAL OPEN UNIVERSITY
+</div>
+<div class="sub-header">
+    TERM END EXAM / REEVALUATION RESULTS
+</div>
+
+<div class="container">
+    <h3 style="text-align:center;">Student Login</h3>
+
+    <label>Result For</label>
+    <select>
+        <option>TERM-END-EXAM (TEE)</option>
+        <option>RE-EVALUATION</option>
+    </select>
+
+    <label>Exam Session</label>
+    <select>
+        <option>DECEMBER 2025 EXAM RESULT</option>
+    </select>
+
+    <label>Enrollment No</label>
+    <input type="text" id="enroll" placeholder="Enter Enrollment No">
+
+    <button onclick="login()">Search</button>
+</div>
+
+<div class="footer">
+    All Rights Reserved
+</div>
+
+<script>
+function login() {
+    let enroll = document.getElementById("enroll").value;
+
+    if(enroll === "") {
+        alert("Enter Enrollment Number");
+        return;
+    }
+
+    localStorage.setItem("user", enroll);
+    window.location.href = "result.html";
+}
+</script>
+
+</body>
+</html>

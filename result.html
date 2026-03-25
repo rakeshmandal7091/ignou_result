@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f1f1;
+            margin: 0;
+        }
+
+        .header {
+            background: #1f5a92;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 26px;
+            position: relative;
+        }
+
+        .logout {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            background: red;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #3b78a1;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    IGNOU RESULT PAGE
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+    <h3>Student Result</h3>
+
+    <p><b>Enrollment No:</b> <span id="user"></span></p>
+
+    <table id="resultTable">
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Status</th>
+        </tr>
+    </table>
+</div>
+
+<script>
+
+// Check login
+let user = localStorage.getItem("user");
+if(!user){
+    window.location.href = "index.html";
+}
+document.getElementById("user").innerText = user;
+
+// 🔹 BCA Subjects List
+let subjects = [
+    "Computer Basics",
+    "Programming in C",
+    "Data Structures",
+    "Database Management System",
+    "Operating System",
+    "Computer Networks",
+    "Software Engineering",
+    "Web Development",
+    "Java Programming",
+    "Python Programming"
+];
+
+// 🔹 Random Marks Generator
+function getRandomMarks() {
+    return Math.floor(Math.random() * 51) + 50; // 50–100
+}
+
+// 🔹 Generate Table
+let table = document.getElementById("resultTable");
+
+subjects.forEach(subject => {
+    let marks = getRandomMarks();
+    let status = marks >= 40 ? "Pass" : "Fail";
+
+    let row = `
+        <tr>
+            <td>${subject}</td>
+            <td>${marks}</td>
+            <td>${status}</td>
+        </tr>
+    `;
+    table.innerHTML += row;
+});
+
+// Logout
+function logout() {
+    localStorage.removeItem("user");
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
